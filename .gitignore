@@ -1,0 +1,7 @@
+/115ck
+/115ck.exe
+/.idea/
+/.vscode/
+/.playwright-cli/
+/output/
+*.log

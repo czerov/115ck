@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5f7">
+    <title>115 CK</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/" aria-label="115 CK 首页">
+                <span class="brand-mark">115</span>
+                <span class="brand-name">CK 获取工具</span>
+            </a>
+            <div class="server-state" id="serverState">
+                <span class="state-dot" aria-hidden="true"></span>
+                <span>服务连接中</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="title-band">
+            <div>
+                <p class="eyebrow">115 ACCOUNT</p>
+                <h1>扫码获取 CK</h1>
+            </div>
+            <div class="session-state" id="sessionState" data-status="idle">
+                <span class="state-dot" aria-hidden="true"></span>
+                <span id="sessionStateText">未开始</span>
+            </div>
+        </section>
+
+        <section class="workspace" aria-label="115 CK 获取">
+            <aside class="control-column">
+                <div class="section-heading">
+                    <span class="step-number">01</span>
+                    <h2>选择设备端</h2>
+                </div>
+
+                <label for="appSelect">设备类型</label>
+                <div class="select-wrap">
+                    <select id="appSelect" disabled>
+                        <option>正在读取...</option>
+                    </select>
+                </div>
+
+                <button class="primary-button" id="startButton" type="button" disabled>
+                    <span class="button-symbol" aria-hidden="true">▦</span>
+                    <span id="startButtonText">生成二维码</span>
+                </button>
+
+                <button class="secondary-button" id="networkButton" type="button" disabled>
+                    <span class="button-symbol" aria-hidden="true">↻</span>
+                    <span>检测连接</span>
+                </button>
+
+                <div class="error-box hidden" id="errorBox" role="alert"></div>
+
+                <div class="network-results hidden" id="networkResults" aria-live="polite"></div>
+            </aside>
+
+            <div class="output-column">
+                <div class="output-head">
+                    <div class="section-heading">
+                        <span class="step-number">02</span>
+                        <h2>扫码与结果</h2>
+                    </div>
+                    <span class="countdown" id="countdown"></span>
+                </div>
+
+                <div class="qr-stage" id="qrStage">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-mark" aria-hidden="true">115</div>
+                        <p>尚未生成二维码</p>
+                    </div>
+                    <img class="qr-image hidden" id="qrImage" alt="115 登录二维码">
+                    <div class="qr-status hidden" id="qrStatus" aria-live="polite"></div>
+                </div>
+
+                <div class="cookie-result hidden" id="cookieResult">
+                    <div class="result-head">
+                        <div class="segmented" role="tablist" aria-label="CK 格式">
+                            <button class="segment active" id="textTab" type="button" role="tab" aria-selected="true">文本 CK</button>
+                            <button class="segment" id="jsonTab" type="button" role="tab" aria-selected="false">JSON Cookie</button>
+                        </div>
+                        <button class="copy-button" id="copyButton" type="button" title="复制当前内容">复制</button>
+                    </div>
+                    <textarea id="cookieOutput" readonly spellcheck="false" aria-label="CK 结果"></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+</body>
+</html>
